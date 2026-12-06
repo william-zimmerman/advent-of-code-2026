@@ -8,7 +8,7 @@ main! = |_args| {
   |> Try.map_ok(
     |x| countElements(x)
       |> Dict.to_list
-      |> List.sort_by_reversed(snd)
+      |> List.sort_by(snd)
       |> List.take_first(3)
       |> List.map(fst)
       |> List.fold(1, U32.times)
