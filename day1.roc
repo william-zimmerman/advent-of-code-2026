@@ -4,20 +4,24 @@ import "input/day1.txt" as input : Str
 names = ["Arthur", "Leo"]
 
 main! = |_args| {
-  echo!(input)
   result = format(input)
-  |> Try.map_ok(countElements)
-  |> Try.map_ok(Dict.to_list)
-  |> Try.map_ok(|x| List.sort_by_reversed(x, |t| t.1))
-  |> Try.map_ok(|x| List.take_first(x, 3))
-  |> Try.map_ok(|x| x.map(fst))
-  |> Try.map_ok(|x| x.fold(1, U32.times))
+  |> Try.map_ok(
+    |x| countElements(x)
+      |> Dict.to_list
+      |> List.sort_by_reversed(snd)
+      |> List.take_first(3)
+      |> List.map(fst)
+      |> List.fold(1, U32.times)
+      )
   echo!(Str.inspect(result))
   Ok({})
 }
 
 fst : (a,b) -> a
 fst = |t| t.0
+
+snd : (a,b) -> b
+snd = |t| t.1
 
 format : Str -> Try(List(U32), [U32.BadNumStr])
 format = |s| {
