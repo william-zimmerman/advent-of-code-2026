@@ -1,18 +1,22 @@
 
-import "../input/day1.txt" as input : Str
+import "../input/day1.txt" as input_text : Str
+import shared/Input
 
 names = ["Arthur", "Leo"]
 
 main! = |_args| {
-  result = format(input)
-  |> Try.map_ok(
-    |x| countElements(x)
-      |> Dict.to_list
-      |> List.sort_by(snd)
-      |> List.take_first(3)
-      |> List.map(fst)
-      |> List.fold(1, U32.times)
-      )
+
+  input : Input
+  input = {data: input_text}
+
+  result = input.try_lines_as(U32.from_str)
+    |> Try.map_ok(|x| countElements(x)
+        |> Dict.to_list
+        |> List.sort_by(snd)
+        |> List.take_first(3)
+        |> List.map(fst)
+        |> List.fold(1, U32.times)
+        )
   echo!(Str.inspect(result))
   Ok({})
 }
