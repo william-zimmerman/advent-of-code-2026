@@ -1,5 +1,5 @@
 
-import "input/day1.txt" as input : Str
+import "../input/day1.txt" as input : Str
 
 names = ["Arthur", "Leo"]
 
